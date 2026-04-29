@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ─── Birincil SEO ─── -->
+  <title>KariyerPusulası — 40+ Meslek ve Üniversite Rehberi | Türkiye 2026</title>
+  <meta name="description" content="Yazılım mühendisi, doktor, mimar, pilot, eczacı ve daha fazlası — 40+ meslek için maaş, günlük rutin, bölüm, alt dallar ve kariyer yolu. YKS ve tercih döneminin pusulası.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kariyerpuslasi.com/">
+  <meta name="theme-color" content="#6c63ff">
+  <meta name="keywords" content="meslek rehberi, üniversite tercih, YKS 2026, yazılım mühendisi, doktor, mimar, pilot, mali müşavir, kariyer testi, taban puan, alt dallar">
+
+  <!-- ─── Open Graph ─── -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://kariyerpuslasi.com/">
+  <meta property="og:title"       content="Kariyerhack — Meslek ve Üniversite Rehberi">
+  <meta property="og:description" content="Türkiye'de üniversite tercih döneminde yüzlerce mesleği araştır, karşılaştır ve kariyer testini tamamla.">
+  <meta property="og:image"       content="https://kariyerpuslasi.com/og-image.png">
+  <meta property="og:locale"      content="tr_TR">
+  <meta property="og:site_name"   content="Kariyerhack">
+
+  <!-- ─── Twitter Card ─── -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Kariyerhack — Meslek ve Üniversite Rehberi">
+  <meta name="twitter:description" content="Türkiye'de üniversite tercih döneminde yüzlerce mesleği araştır, karşılaştır ve kariyer testini tamamla.">
+  <meta name="twitter:image"       content="https://kariyerpuslasi.com/og-image.png">
+
+  <!-- ─── Hreflang ─── -->
+  <link rel="alternate" hreflang="tr-TR" href="https://kariyerpuslasi.com/">
+
+  <!-- ─── Sitemap & Manifest ─── -->
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+  <!-- ─── JSON-LD: WebSite + SearchAction (sitewide) ─── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://kariyerpuslasi.com/#website",
+    "name": "Kariyerhack",
+    "description": "Türkiye'nin üniversiteye hazırlık öğrencileri için meslek ve kariyer rehberi",
+    "url": "https://kariyerpuslasi.com/",
+    "inLanguage": "tr-TR",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://kariyerpuslasi.com/?ara={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- ─── JSON-LD: Dinamik meslek sayfası (app.js tarafından güncellenir) ─── -->
+  <script type="application/ld+json" id="jsonld-career"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── Animasyon canvas (arka plan) ─── -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div id="anim-overlay" aria-hidden="true"></div>
+
+<!-- ─── Toast bildirimi ─── -->
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ════════ LOGIN MODAL (yalnızca kişiselleştirme) ════════ -->
+<div id="modal-login" class="modal hidden" role="dialog"
+     aria-labelledby="modal-login-title" aria-modal="true">
+  <div class="modal-backdrop" onclick="closeLoginModal()"></div>
+  <div class="login-box">
+    <div>
+      <p class="logo" id="modal-login-title">Kariyer<span>hack</span></p>
+      <p>Favorilerini kaydetmek ve kariyer analizini saklamak için giriş yap.</p>
+    </div>
+    <div class="field-group">
+      <label for="inp-user">Kullanıcı Adı</label>
+      <input id="inp-user" type="text" placeholder="örn: ahmet42" autocomplete="username">
+    </div>
+    <div class="field-group">
+      <label for="inp-pass">Şifre</label>
+      <input id="inp-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Giriş Yap →</button>
+    <p class="login-hint">Demo: herhangi bir kullanıcı adı + şifre girin.</p>
+  </div>
+</div>
+
+<!-- ════════ HEADER ════════ -->
+<header>
+  <nav aria-label="Ana navigasyon">
+    <a class="nav-logo" href="/" onclick="showView('home');return false;"
+       aria-label="KariyerPusulası — Ana Sayfa">Kariyer<span>hack</span></a>
+
+    <div class="nav-search" role="search">
+      <input id="main-search" type="search"
+             placeholder="Meslek ara… (örn: Yazılım Mühendisi)"
+             aria-label="Meslek ara">
+      <button onclick="doSearch()" aria-label="Ara">Ara</button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" id="btn-compare" onclick="showView('compare')"
+              aria-label="Meslekleri karşılaştır">⚖️ Karşılaştır</button>
+      <button class="nav-btn" id="btn-test" onclick="showView('test')"
+              aria-label="Meslek testi">🎯 Meslek Testi</button>
+      <button class="nav-btn" id="btn-favs" onclick="showView('favorites')"
+              aria-label="Favorilerim">❤️ Favoriler</button>
+      <div id="user-badge" role="button" tabindex="0" style="display:none"
+           aria-label="Kullanıcı menüsü">
+        <div class="avatar" id="user-avatar" aria-hidden="true">K</div>
+        <span id="user-name">Profil</span>
+      </div>
+      <button id="btn-login" class="nav-btn" onclick="openLoginModal()"
+              aria-label="Giriş yap">Giriş Yap</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ════════ MAIN ════════ -->
+<main id="content" tabindex="-1">
+
+  <!-- ── ANA SAYFA ── -->
+  <section id="view-home" aria-label="Meslek keşfi">
+
+    <div class="home-hero">
+      <div class="hero-deco" aria-hidden="true"></div>
+      <div class="hero-deco2" aria-hidden="true"></div>
+      <h1>Kariyerini şekillendir.</h1>
+      <p>40+ meslek, üniversite bölümü ve gerçek Türkiye verileriyle geleceğini planla.</p>
+      <nav class="hero-chips" aria-label="Popüler meslek kısayolları">
+        <button class="chip" onclick="searchCareer('Yazılım Mühendisi')">💻 Yazılım Mühendisi</button>
+        <button class="chip" onclick="searchCareer('Doktor')">🩺 Doktor</button>
+        <button class="chip" onclick="searchCareer('Pilot')">✈️ Pilot</button>
+        <button class="chip" onclick="searchCareer('Avukat')">⚖️ Avukat</button>
+        <button class="chip" onclick="searchCareer('Veri Bilimcisi')">📊 Veri Bilimcisi</button>
+        <button class="chip" onclick="searchCareer('Psikolog')">🧠 Psikolog</button>
+        <button class="chip" onclick="searchCareer('Mimar')">🏛️ Mimar</button>
+        <button class="chip" onclick="searchCareer('Eczacı')">💊 Eczacı</button>
+        <button class="chip" onclick="searchCareer('Endüstri Mühendisi')">📈 Endüstri Müh.</button>
+        <button class="chip" onclick="searchCareer('Diş Hekimi')">🦷 Diş Hekimi</button>
+        <button class="chip" onclick="searchCareer('Grafik Tasarımcı')">🎨 Grafik Tasarımcı</button>
+        <button class="chip" onclick="searchCareer('Hakim & Savcı')">🏛️ Hakim & Savcı</button>
+      </nav>
+    </div>
+
+    <div>
+      <h2 class="section-title">Popüler Meslekler</h2>
+      <p class="section-sub">Keşfetmek istediğin alanda detaylı analize başla</p>
+    </div>
+    <div class="cards-grid" id="popular-cards" role="list" aria-label="Popüler meslekler listesi"></div>
+
+  </section>
+
+  <!-- ── MESLEK DETAYI ── -->
+  <article id="view-detail" style="display:none" aria-label="Meslek detayı">
+
+    <header id="detail-header"></header>
+
+    <nav class="tabs" id="detail-tabs" role="tablist" aria-label="Meslek detay sekmeleri">
+      <button class="tab-btn active" onclick="switchTab(0)"
+              role="tab" aria-controls="tab-0" aria-selected="true">📋 Tanım</button>
+      <button class="tab-btn" onclick="switchTab(1)"
+              role="tab" aria-controls="tab-1" aria-selected="false">💼 Profesyonel</button>
+      <button class="tab-btn" onclick="switchTab(2)"
+              role="tab" aria-controls="tab-2" aria-selected="false">🎯 Yetkinlikler</button>
+      <button class="tab-btn" onclick="switchTab(3)"
+              role="tab" aria-controls="tab-3" aria-selected="false">🎓 Akademik</button>
+      <button class="tab-btn" onclick="switchTab(4)"
+              role="tab" aria-controls="tab-4" aria-selected="false">💰 Gelecek</button>
+    </nav>
+
+    <section id="tab-0" class="tab-panel active" role="tabpanel" aria-label="Tanım ve kapsam"></section>
+    <section id="tab-1" class="tab-panel"        role="tabpanel" aria-label="Profesyonel yaşam"></section>
+    <section id="tab-2" class="tab-panel"        role="tabpanel" aria-label="Yetkinlik seti"></section>
+    <section id="tab-3" class="tab-panel"        role="tabpanel" aria-label="Akademik analiz"></section>
+    <section id="tab-4" class="tab-panel"        role="tabpanel" aria-label="Gelecek ve finans"></section>
+
+    <aside id="related-careers" aria-label="İlgili meslekler"></aside>
+
+  </article>
+
+  <!-- ── KARŞILAŞTIRMA ── -->
+  <section id="view-compare" style="display:none" aria-label="Meslek karşılaştırma">
+    <div class="compare-setup">
+      <h2 class="section-title">⚖️ Meslek Karşılaştırma Motoru</h2>
+      <p class="section-sub">İki mesleği yan yana kıyasla, farkı gör.</p>
+      <div class="compare-inputs">
+        <input class="compare-input" id="cmp-a"
+               placeholder="1. Meslek (örn: Yazılım Mühendisi)"
+               value="Yazılım Mühendisi" aria-label="Birinci meslek">
+        <div class="compare-vs" aria-hidden="true">VS</div>
+        <input class="compare-input" id="cmp-b"
+               placeholder="2. Meslek (örn: Veri Bilimcisi)"
+               value="Veri Bilimcisi" aria-label="İkinci meslek">
+      </div>
+      <button class="btn-primary"
+              style="margin-top:20px;width:fit-content;padding:12px 32px;"
+              onclick="doCompare()">Karşılaştır →</button>
+    </div>
+    <div id="compare-result" aria-live="polite" aria-label="Karşılaştırma sonuçları"></div>
+  </section>
+
+  <!-- ── MESLEK TESTİ ── -->
+  <section id="view-test" style="display:none" aria-label="Meslek testi">
+    <h2 class="section-title">🎯 Meslek Testi</h2>
+    <p class="section-sub">8 soruyu yanıtla, sana en uygun 3 mesleği keşfet.</p>
+    <div class="test-card" id="test-container"></div>
+  </section>
+
+  <!-- ── FAVORİLER ── -->
+  <section id="view-favorites" style="display:none" aria-label="Favorilerim">
+    <h2 class="section-title">❤️ Favorilerim</h2>
+    <p class="section-sub">Kaydettiğin meslekler ve analizler burada.</p>
+    <div id="favs-list" role="list"></div>
+  </section>
+
+</main>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <nav aria-label="Alt navigasyon">
+    <a href="/"            onclick="showView('home');return false;">Ana Sayfa</a>
+    <a href="/meslekler/"  onclick="showView('home');return false;">Meslekler</a>
+    <a href="/test/"       onclick="showView('test');return false;">Kariyer Testi</a>
+    <a href="/karsilastir/" onclick="showView('compare');return false;">Karşılaştır</a>
+  </nav>
+  <p class="footer-copy">
+    © 2026 KariyerPusulası — Veriler YÖK, TÜİK ve sektör araştırmalarından derlenmektedir.
+  </p>
+  <p class="footer-update">
+    Son güncelleme: <time datetime="2026-04-29">29 Nisan 2026</time> · Mevcut meslek sayısı: 40+
+  </p>
+</footer>
+
+<!-- ─── Veri dosyaları (önce yüklenir) ─── -->
+<script src="data/careers-data.js"></script>
+<script src="data/test-data.js"></script>
+
+<!-- ─── Uygulama mantığı ─── -->
+<script src="app.js" defer></script>
+
+</body>
+</html>
