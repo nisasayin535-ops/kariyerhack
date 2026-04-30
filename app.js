@@ -667,6 +667,58 @@ function showToast(msg) {
 /* ────────────────────────────────────────────────────────
    INIT
    ──────────────────────────────────────────────────────── */
+/* ────────────────────────────────────────────────────────
+   MOTIVATION CARD STACK (Hero içi carousel)
+   ──────────────────────────────────────────────────────── */
+function initMotivationStack() {
+  const stack = document.getElementById('motivation-stack');
+  if (!stack) return;
+
+  const cards = Array.from(stack.querySelectorAll('.motivation-card'));
+  if (!cards.length) return;
+
+  // Başlangıç pozisyonları
+  cards.forEach((c, i) => c.setAttribute('data-pos', String(i)));
+
+  let isAnimating = false;
+
+  const advance = () => {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    const top = stack.querySelector('[data-pos="0"]');
+    if (!top) { isAnimating = false; return; }
+
+    top.classList.add('flying');
+
+    setTimeout(() => {
+      const all = stack.querySelectorAll('.motivation-card');
+      all.forEach(card => {
+        const cur = parseInt(card.getAttribute('data-pos'), 10);
+        const next = (cur - 1 + all.length) % all.length;
+        card.setAttribute('data-pos', String(next));
+      });
+      top.classList.remove('flying');
+      isAnimating = false;
+    }, 560);
+  };
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      kpTrack('motivation_card_clicked', { card_idx: cards.indexOf(card) });
+      advance();
+    });
+
+    // Klavye desteği (Enter / Space)
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // Enter key on login inputs
   document.getElementById('inp-pass')?.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
@@ -685,6 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPopular();
   showView('home');
   initTest();
+  initMotivationStack();
 
   kpTrack('page_view', { page_type: 'home' });
 });

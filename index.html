@@ -54,6 +54,80 @@
   }
   </script>
 
+  <!-- ─── JSON-LD: FAQPage — Meslek ve Gelecek Soruları ─── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Hangi bölümü seçersem iş bulurum?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Türkiye'de 2026 itibarıyla en yüksek istihdam oranları yazılım, sağlık (hemşire/diş hekimi), mühendislik ve finans alanlarındadır. Ancak iş bulma; bireysel beceri seti, şehir ve sektör tercihiyle değişir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Tıp mı mühendislik mi daha iyi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tıp 6+ yıl eğitim ve uzmanlık gerektirir, gelir uzun vadede yüksektir. Mühendislik daha kısa sürede işe başlama, esneklik ve geniş sektör imkânı sunar. Karar; tutku ve yatkınlık üzerinden verilmelidir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "YKS puanımla hangi meslekleri kazanırım?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SAY, EA, SÖZ ve DİL puan türlerine göre yerleştirme yapılır. Geçmiş yıl taban puanları ve kontenjanlar YÖK Atlas üzerinden incelenmelidir; tercih simülasyonu için en güvenilir kaynaktır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Psikoloji mezunu ne iş yapar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yüksek lisans ile klinik psikolog olarak terapi yapabilir; ayrıca İK, eğitim, pazarlama, UX araştırma, adli psikoloji ve akademi alanlarında çalışabilir. Türkiye'de YL klinik için zorunludur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2026'da en çok iş imkânı olan meslekler neler?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yazılım Mühendisi, Veri Bilimcisi, Hemşire, Diş Hekimi, Çevre Mühendisi, Biyomedikal Mühendisi ve Siber Güvenlik Uzmanı 2026 talep listesinin başında yer alıyor."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hukuk bölümünden sonra KPSS'siz iş olur mu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Evet. Hukuk fakültesi mezunları KPSS olmadan; avukatlık (1 yıl staj sonrası), kurumsal hukuk müşavirliği, özel büro ve bağımsız hukuk danışmanlığı alanlarında çalışabilir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mimarlıkta gelecek var mı, maaşlar nasıl?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mimarlıkta deneyimli kıdemliler 80.000-180.000 ₺ arası kazanır; serbest çalışmada proje bazlı çok daha yüksek olabilir. BIM ve sürdürülebilirlik en hızlı büyüyen uzmanlık alanlarıdır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Öğretmenlik için YKS sonrası ne yapmalıyım?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eğitim Fakültesi'nin ilgili branşını (Sınıf, Matematik, Türkçe vb.) okuyup KPSS Eğitim Bilimleri + ÖABT sınavlarına hazırlanılır. Atamalar her yıl MEB tarafından düzenli olarak açılır."
+        }
+      }
+    ]
+  }
+  </script>
+
   <!-- ─── JSON-LD: Dinamik meslek sayfası (app.js tarafından güncellenir) ─── -->
   <script type="application/ld+json" id="jsonld-career"></script>
 
@@ -130,22 +204,53 @@
     <div class="home-hero">
       <div class="hero-deco" aria-hidden="true"></div>
       <div class="hero-deco2" aria-hidden="true"></div>
-      <h1>Kariyerini şekillendir.</h1>
-      <p>40+ meslek, üniversite bölümü ve gerçek Türkiye verileriyle geleceğini planla.</p>
-      <nav class="hero-chips" aria-label="Popüler meslek kısayolları">
-        <button class="chip" onclick="searchCareer('Yazılım Mühendisi')">💻 Yazılım Mühendisi</button>
-        <button class="chip" onclick="searchCareer('Doktor')">🩺 Doktor</button>
-        <button class="chip" onclick="searchCareer('Pilot')">✈️ Pilot</button>
-        <button class="chip" onclick="searchCareer('Avukat')">⚖️ Avukat</button>
-        <button class="chip" onclick="searchCareer('Veri Bilimcisi')">📊 Veri Bilimcisi</button>
-        <button class="chip" onclick="searchCareer('Psikolog')">🧠 Psikolog</button>
-        <button class="chip" onclick="searchCareer('Mimar')">🏛️ Mimar</button>
-        <button class="chip" onclick="searchCareer('Eczacı')">💊 Eczacı</button>
-        <button class="chip" onclick="searchCareer('Endüstri Mühendisi')">📈 Endüstri Müh.</button>
-        <button class="chip" onclick="searchCareer('Diş Hekimi')">🦷 Diş Hekimi</button>
-        <button class="chip" onclick="searchCareer('Grafik Tasarımcı')">🎨 Grafik Tasarımcı</button>
-        <button class="chip" onclick="searchCareer('Hakim & Savcı')">🏛️ Hakim & Savcı</button>
-      </nav>
+
+      <div class="hero-text">
+        <h1>Kariyerini şekillendir.</h1>
+        <p>40+ meslek, üniversite bölümü ve gerçek Türkiye verileriyle geleceğini planla.</p>
+        <nav class="hero-chips" aria-label="Popüler meslek kısayolları">
+          <button class="chip" onclick="searchCareer('Yazılım Mühendisi')">💻 Yazılım Mühendisi</button>
+          <button class="chip" onclick="searchCareer('Doktor')">🩺 Doktor</button>
+          <button class="chip" onclick="searchCareer('Pilot')">✈️ Pilot</button>
+          <button class="chip" onclick="searchCareer('Avukat')">⚖️ Avukat</button>
+          <button class="chip" onclick="searchCareer('Veri Bilimcisi')">📊 Veri Bilimcisi</button>
+          <button class="chip" onclick="searchCareer('Psikolog')">🧠 Psikolog</button>
+          <button class="chip" onclick="searchCareer('Mimar')">🏛️ Mimar</button>
+          <button class="chip" onclick="searchCareer('Eczacı')">💊 Eczacı</button>
+          <button class="chip" onclick="searchCareer('Endüstri Mühendisi')">📈 Endüstri Müh.</button>
+          <button class="chip" onclick="searchCareer('Diş Hekimi')">🦷 Diş Hekimi</button>
+          <button class="chip" onclick="searchCareer('Grafik Tasarımcı')">🎨 Grafik Tasarımcı</button>
+          <button class="chip" onclick="searchCareer('Hakim & Savcı')">🏛️ Hakim & Savcı</button>
+        </nav>
+      </div>
+
+      <div class="motivation-stack" id="motivation-stack"
+           role="region" aria-label="Motivasyon kartları — tıklayarak değiştir">
+        <div class="motivation-card quote" tabindex="0" role="button"
+             aria-label="Bir sonraki motivasyon kartına geç">
+          <span class="mc-quote-mark" aria-hidden="true">“</span>
+          <p class="mc-quote">Bilgi nankör değildir, çalıştığını verir.</p>
+          <p class="mc-author">— M. K. Atatürk</p>
+        </div>
+        <div class="motivation-card quote accent" tabindex="0" role="button"
+             aria-label="Bir sonraki motivasyon kartına geç">
+          <span class="mc-quote-mark" aria-hidden="true">“</span>
+          <p class="mc-quote">Tek bir hayatın var; onu sevdiğin işe ada.</p>
+          <p class="mc-author">— Steve Jobs</p>
+        </div>
+        <div class="motivation-card quote" tabindex="0" role="button"
+             aria-label="Bir sonraki motivasyon kartına geç">
+          <span class="mc-quote-mark" aria-hidden="true">“</span>
+          <p class="mc-quote">Başarı tesadüf değildir; tutkulu çalışmanın sonucudur.</p>
+          <p class="mc-author">— Pelé</p>
+        </div>
+        <div class="motivation-card quote accent" tabindex="0" role="button"
+             aria-label="Bir sonraki motivasyon kartına geç">
+          <span class="mc-quote-mark" aria-hidden="true">“</span>
+          <p class="mc-quote">Hayalin kadar büyüksün; cesaretin kadar uzağa gidersin.</p>
+          <p class="mc-author">— Anonim</p>
+        </div>
+      </div>
     </div>
 
     <div>
@@ -153,6 +258,106 @@
       <p class="section-sub">Keşfetmek istediğin alanda detaylı analize başla</p>
     </div>
     <div class="cards-grid" id="popular-cards" role="list" aria-label="Popüler meslekler listesi"></div>
+
+    <!-- ── SIK SORULAN SORULAR ── -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title">Meslek ve Gelecek Soruları</h2>
+      <p class="section-sub">Üniversite tercih sürecinde en çok sorulanlar — kısa cevap altında detaylı kaynaklar.</p>
+
+      <details class="faq-item">
+        <summary class="faq-question">Hangi bölümü seçersem iş bulurum?</summary>
+        <div class="faq-answer">
+          <p>Türkiye'de 2026 itibarıyla en yüksek istihdam yazılım, sağlık (hemşire, diş hekimi), mühendislik ve finans alanlarında. Ancak iş bulma; bireysel beceri, şehir ve sektör tercihiyle değişir.</p>
+          <div class="faq-links">
+            <a class="faq-link official" href="https://www.iskur.gov.tr/" target="_blank" rel="noopener">İŞKUR İstatistikleri →</a>
+            <a class="faq-link official" href="https://data.tuik.gov.tr/Kategori/GetKategori?p=istihdam-issizlik-ve-ucret-108" target="_blank" rel="noopener">TÜİK İşgücü Verileri →</a>
+            <a class="faq-link affiliate" href="#" data-slot="affiliate" rel="sponsored noopener" target="_blank">✦ Önerilen Kaynak</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">Tıp mı mühendislik mi daha iyi?</summary>
+        <div class="faq-answer">
+          <p>Tıp 6+ yıl eğitim ve uzmanlık ister, gelir uzun vadede yüksek. Mühendislik daha kısa sürede işe başlama, esneklik ve geniş sektör imkânı sunar. Tutku ve yatkınlık belirleyici.</p>
+          <div class="faq-links">
+            <a class="faq-link official" href="https://yokatlas.yok.gov.tr/" target="_blank" rel="noopener">YÖK Atlas →</a>
+            <a class="faq-link official" href="https://www.osym.gov.tr/" target="_blank" rel="noopener">ÖSYM Kılavuzu →</a>
+            <a class="faq-link affiliate" href="#" data-slot="affiliate" rel="sponsored noopener" target="_blank">✦ Önerilen Kaynak</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">YKS puanımla hangi meslekleri kazanırım?</summary>
+        <div class="faq-answer">
+          <p>SAY, EA, SÖZ ve DİL puan türlerine göre yerleşim yapılır. Geçmiş yıl taban puanları ve kontenjanlar YÖK Atlas üzerinden incelenmeli — tercih simülasyonu için en güvenilir kaynaktır.</p>
+          <div class="faq-links">
+            <a class="faq-link official" href="https://yokatlas.yok.gov.tr/" target="_blank" rel="noopener">YÖK Atlas Tercih →</a>
+            <a class="faq-link official" href="https://www.osym.gov.tr/TR,8797/yks-2025.html" target="_blank" rel="noopener">ÖSYM Yerleştirme →</a>
+            <a class="faq-link affiliate" href="#" data-slot="affiliate" rel="sponsored noopener" target="_blank">✦ Önerilen Kaynak</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">Psikoloji mezunu ne iş yapar?</summary>
+        <div class="faq-answer">
+          <p>Yüksek lisans ile klinik psikolog olarak terapi yapabilir; ayrıca İK, eğitim, pazarlama, UX araştırma, adli psikoloji ve akademi alanlarında çalışabilir. Türkiye'de YL klinik için zorunludur.</p>
+          <div class="faq-links">
+            <a class="faq-link official" href="https://www.psikolog.org.tr/" target="_blank" rel="noopener">Türk Psikologlar Derneği →</a>
+            <a class="faq-link affiliate" href="#" data-slot="affiliate" rel="sponsored noopener" target="_blank">✦ Önerilen Kaynak</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">2026'da en çok iş imkânı olan meslekler neler?</summary>
+        <div class="faq-answer">
+          <p>Yazılım Mühendisi, Veri Bilimcisi, Hemşire, Diş Hekimi, Çevre Mühendisi, Biyomedikal Mühendisi ve Siber Güvenlik Uzmanı 2026 talep listesinin başında.</p>
+          <div class="faq-links">
+            <a class="faq-link official" href="https://data.tuik.gov.tr/" target="_blank" rel="noopener">TÜİK İşgücü →</a>
+            <a class="faq-link official" href="https://www.iskur.gov.tr/" target="_blank" rel="noopener">İŞKUR Mesleki Trend →</a>
+            <a class="faq-link affiliate" href="#" data-slot="affiliate" rel="sponsored noopener" target="_blank">✦ Önerilen Kaynak</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">Hukuk bölümünden sonra KPSS'siz iş olur mu?</summary>
+        <div class="faq-answer">
+          <p>Evet. Hukuk fakültesi mezunları KPSS olmadan; avukatlık (1 yıl staj sonrası), kurumsal hukuk müşavirliği, özel büro ve bağımsız hukuk danışmanlığında çalışabilir.</p>
+          <div class="faq-links">
+            <a class="faq-link official" href="https://www.barobirlik.org.tr/" target="_blank" rel="noopener">Türkiye Barolar Birliği →</a>
+            <a class="faq-link official" href="https://www.adalet.gov.tr/" target="_blank" rel="noopener">Adalet Bakanlığı →</a>
+            <a class="faq-link affiliate" href="#" data-slot="affiliate" rel="sponsored noopener" target="_blank">✦ Önerilen Kaynak</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">Mimarlıkta gelecek var mı, maaşlar nasıl?</summary>
+        <div class="faq-answer">
+          <p>Mimarlıkta deneyimli kıdemliler 80.000-180.000 ₺ arası kazanır; serbest çalışmada proje bazlı çok daha yüksek olabilir. BIM ve sürdürülebilirlik en hızlı büyüyen uzmanlık alanları.</p>
+          <div class="faq-links">
+            <a class="faq-link official" href="https://www.mo.org.tr/" target="_blank" rel="noopener">Mimarlar Odası →</a>
+            <a class="faq-link affiliate" href="#" data-slot="affiliate" rel="sponsored noopener" target="_blank">✦ Önerilen Kaynak</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">Öğretmenlik için YKS sonrası ne yapmalıyım?</summary>
+        <div class="faq-answer">
+          <p>Eğitim Fakültesi'nin ilgili branşını (Sınıf, Matematik, Türkçe vb.) okuyup KPSS Eğitim Bilimleri + ÖABT sınavlarına hazırlanılır. Atamalar her yıl MEB tarafından açılır.</p>
+          <div class="faq-links">
+            <a class="faq-link official" href="https://www.meb.gov.tr/" target="_blank" rel="noopener">MEB →</a>
+            <a class="faq-link official" href="https://www.osym.gov.tr/TR,8794/kpss.html" target="_blank" rel="noopener">ÖSYM KPSS →</a>
+            <a class="faq-link affiliate" href="#" data-slot="affiliate" rel="sponsored noopener" target="_blank">✦ Önerilen Kaynak</a>
+          </div>
+        </div>
+      </details>
+    </section>
 
   </section>
 
