@@ -1,5 +1,5 @@
 /* =========================================================
-   KariyerPusulası — Meslek Veri Kütüphanesi
+   Kariyerhack — Meslek Veri Kütüphanesi
    Kaynak: YÖK, Kariyer.net, mezun anketleri, sektör raporları
    Son güncelleme: Nisan 2026
    ========================================================= */
