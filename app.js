@@ -1,5 +1,5 @@
 /* =========================================================
-   KariyerPusulası — Uygulama Mantığı
+   Kariyerhack — Uygulama Mantığı
    ========================================================= */
 
 /* ────────────────────────────────────────────────────────
@@ -148,9 +148,9 @@ function updateCareerJsonLd(name, c) {
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://kariyerpuslasi.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Meslekler", "item": "https://kariyerpuslasi.com/meslekler/" },
-          { "@type": "ListItem", "position": 3, "name": name, "item": `https://kariyerpuslasi.com/meslekler/${c.slug}/` }
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://kariyerhack.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Meslekler", "item": "https://kariyerhack.com/meslekler/" },
+          { "@type": "ListItem", "position": 3, "name": name, "item": `https://kariyerhack.com/meslekler/${c.slug}/` }
         ]
       },
       ...(faqEntities.length ? [{ "@type": "FAQPage", "mainEntity": faqEntities }] : [])
@@ -233,7 +233,7 @@ function searchCareer(name) {
   showView('detail');
   renderDetail(name, c);
   updatePageMeta(
-    `${name} Nedir, Ne İş Yapar? Maaş, Eğitim & Kariyer | KariyerPusulası`,
+    `${name} Nedir, Ne İş Yapar? Maaş, Eğitim & Kariyer | Kariyerhack`,
     `${name} mesleğinin günlük hayatı, maaş aralığı, hangi bölümden mezun olunacağı ve kariyer yolu. Türkiye verileriyle detaylı analiz.`
   );
   updateCareerJsonLd(name, c);
